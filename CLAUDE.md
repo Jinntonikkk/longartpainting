@@ -5,7 +5,8 @@
 ## 结构与发布
 
 - 原生静态 HTML/CSS/JS，没有依赖和构建步骤。网站根目录是 `docs/`，由 GitHub Pages 从 `main` 分支的 `/docs` 发布；推送到 `main` 即上线。
-- `docs/.nojekyll` 关闭 Jekyll 处理，保留。
+- `docs/.nojekyll` 关闭 Jekyll 处理；`docs/CNAME` 绑定 longartpainting.com。两者都保留。
+- DNS 在 Porkbun：根域名 A/AAAA 指向 GitHub Pages，www 用 CNAME 指向 jinntonikkk.github.io。
 - 本地预览：`python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`
 - 页面：`docs/index.html`（About）、`docs/murals/index.html`（Murals）、`docs/booking/index.html`（Booking）。样式与脚本在 `docs/assets/`。
 - 2026-12 从 ChatGPT Sites 迁移而来，迁移时文件与原站逐一核对一致（SHA-256）。
