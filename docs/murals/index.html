@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Walk through a selection of murals and paintings by San Diego artist Long Nguyen.">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Murals · Long Nguyen</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <link rel="stylesheet" href="../assets/murals.css?v=scroll-cue">
+  <script defer src="../assets/murals.js?v=scroll-cue"></script>
+</head>
+<body class="mural-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <a class="wordmark" href="../">Long Nguyen</a>
+    <nav aria-label="Main navigation">
+      <a href="../">About</a>
+      <a href="./" aria-current="page">Murals</a>
+      <a href="../booking/">Booking</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="mural-walk" aria-labelledby="mural-title">
+      <div class="mural-stage" tabindex="0" aria-describedby="walk-instructions">
+        <canvas id="bridge-scene" aria-hidden="true"></canvas>
+        <div class="mural-intro">
+          <h1 id="mural-title">Murals</h1>
+          <p class="walk-instructions" id="walk-instructions">
+            <span class="walk-cue" aria-hidden="true">↓</span>
+            <span id="walk-instructions-text">Scroll down to walk beneath the bridge.</span>
+          </p>
+          <a href="#works">View all works <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="mural-controls" aria-label="Walk controls" hidden>
+          <button class="walk-arrow" id="previous-pier" type="button" aria-label="Previous work" disabled>←</button>
+          <a class="current-mural" id="open-current-work" href="../assets/work-teal.webp" aria-label="View artwork at full size">
+            <span class="current-title" id="current-title">Portrait in green</span>
+            <span class="current-number" id="current-number" aria-hidden="true">1 / 9</span>
+          </a>
+          <button class="walk-arrow" id="next-pier" type="button" aria-label="Next work">→</button>
+        </div>
+      </div>
+    </section>
+    <section class="mural-index" id="works" aria-labelledby="works-title">
+      <h2 id="works-title">Selected work</h2>
+      <ul class="mural-works">
+        <li><a href="../assets/work-teal.webp" data-work="teal"><img src="../assets/work-teal.webp" alt="A figure in a green top against a turquoise background" loading="lazy"><span>Portrait in green</span></a></li>
+        <li><a href="../assets/work-glasses.webp" data-work="glasses"><img src="../assets/work-glasses.webp" alt="A smiling figure with glasses painted in pink and ochre" loading="lazy"><span>Portrait with glasses</span></a></li>
+        <li><a href="../assets/work-child.webp" data-work="child"><img src="../assets/work-child.webp" alt="An adult holding a child against a blue sky" loading="lazy"><span>Figure with child</span></a></li>
+        <li><a href="../assets/work-taxi.webp" data-work="taxi"><img src="../assets/work-taxi.webp" alt="A vintage taxi painted in yellow, red, and pink" loading="lazy"><span>Vintage taxi</span></a></li>
+        <li><a href="../assets/work-white.webp" data-work="white"><img src="../assets/work-white.webp" alt="A smiling figure with white hair and a long white mustache" loading="lazy"><span>Portrait with white mustache</span></a></li>
+        <li><a href="../assets/work-uniform.webp" data-work="uniform"><img src="../assets/work-uniform.webp" alt="A smiling figure in a dark uniform with gold stars" loading="lazy"><span>Portrait in uniform</span></a></li>
+        <li><a href="../assets/work-blue.webp" data-work="blue"><img src="../assets/work-blue.webp" alt="A figure looking forward in a blue shirt against pale green" loading="lazy"><span>Portrait in blue</span></a></li>
+        <li><a href="../assets/work-smile.webp" data-work="smile"><img src="../assets/work-smile.webp" alt="A smiling figure resting their face on their hand" loading="lazy"><span>Portrait of Racco Satoshi</span></a></li>
+        <li><a href="../assets/work-self.webp" data-work="self"><img src="../assets/work-self.webp" alt="Long Nguyen’s painted self-portrait in a wide-brimmed straw hat" loading="lazy"><span>Self-portrait</span></a></li>
+      </ul>
+      <footer class="mural-footer"><a href="../#contact">Mural inquiries</a><a href="https://www.instagram.com/long.painter/">Instagram ↗</a></footer>
+    </section>
+  </main>
+  <dialog class="mural-dialog" id="mural-detail" aria-labelledby="detail-title">
+    <div class="detail-bar">
+      <h2 id="detail-title"></h2>
+      <button type="button" id="close-detail" aria-label="Close artwork" autofocus>×</button>
+    </div>
+    <img id="detail-image" alt="">
+  </dialog>
+</body>
+</html>

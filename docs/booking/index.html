@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Request a mural consultation with Long Nguyen in San Diego.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Booking · Long Nguyen</title>
+  <link rel="stylesheet" href="../assets/common.css">
+  <link rel="stylesheet" href="../assets/booking.css">
+  <script src="../assets/booking.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <a class="wordmark" href="../">Long Nguyen</a>
+    <nav aria-label="Main navigation">
+      <a href="../">About</a>
+      <a href="../murals/">Murals</a>
+      <a href="./" aria-current="page">Booking</a>
+    </nav>
+  </header>
+  <main class="booking-page" id="main">
+    <picture class="booking-art" aria-hidden="true">
+      <img src="../assets/eyes-hd.jpg" srcset="../assets/eyes.webp 800w, ../assets/eyes-hd.jpg 2400w" sizes="100vw" width="2400" height="1269" alt="">
+    </picture>
+    <section class="booking-intro" aria-labelledby="booking-title">
+      <div class="booking-intro-text">
+        <h1 id="booking-title">Booking</h1>
+        <p>San Diego, California</p>
+      </div>
+    </section>
+    <section class="booking-panel" aria-labelledby="request-title">
+      <h2 id="request-title">Request a mural consultation</h2>
+      <address class="booking-contact" aria-label="Direct booking contact">
+        <a href="mailto:Long.painter.art@gmail.com?subject=Mural%20consultation%20request">
+          Long.painter.art@gmail.com
+        </a>
+        <a href="tel:+16192048608">
+          619 204 8608
+        </a>
+      </address>
+      <form id="booking-form" class="booking-form" data-submission-endpoint="" hidden>
+        <div class="booking-field">
+          <label for="booking-name">Name</label>
+          <input id="booking-name" name="name" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="booking-field">
+          <label for="booking-email">Email</label>
+          <input id="booking-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+        </div>
+        <fieldset>
+          <legend>Preferred appointment <span>(Pacific time)</span></legend>
+          <div class="booking-time">
+            <div class="booking-field">
+              <label for="booking-date">Date</label>
+              <input id="booking-date" name="date" type="date" required>
+            </div>
+            <div class="booking-field">
+              <label for="booking-time">Time</label>
+              <input id="booking-time" name="time" type="time" required>
+            </div>
+          </div>
+        </fieldset>
+        <div class="booking-field">
+          <label for="booking-project">Project details <span>(optional)</span></label>
+          <textarea id="booking-project" name="project" rows="3" maxlength="500"></textarea>
+        </div>
+        <button type="submit">Open email draft</button>
+        <p class="booking-note" id="booking-note">Review the request in your email app and send it to Long.</p>
+        <p class="booking-status" id="booking-status" role="status" hidden>If the draft didn’t open, use Long’s email address above and include your preferred date and time.</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

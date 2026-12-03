@@ -1,0 +1,112 @@
+.about-page {
+  --about-colour: #d7979b;
+  --portrait-height: clamp(250px, 50svh, 710px);
+  background: var(--about-colour);
+}
+
+.eye-portrait {
+  margin: 0;
+  position: relative;
+  height: var(--portrait-height);
+  background-color: #9c746d;
+  overflow: hidden;
+}
+.eye-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.painted-panel {
+  --tear-inset: -59px;
+  --tear-height: 87px;
+  --tear-size: 100% 100%;
+  --paper-depth: 8px;
+  position: relative;
+  isolation: isolate;
+  background: var(--about-colour);
+}
+.painted-panel::before,
+.painted-panel::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--tear-inset) 0 auto;
+  height: var(--tear-height);
+  pointer-events: none;
+  mask-image: url('tear.webp');
+  mask-position: center top;
+  mask-size: var(--tear-size);
+  mask-repeat: no-repeat;
+}
+.painted-panel::before { background: var(--about-colour); }
+
+@supports (mask-composite: subtract) {
+  .painted-panel::after {
+    /* Subtract a shifted copy to keep the scanned grain only along the torn edge. */
+    background: url('tear.webp') center top / var(--tear-size) no-repeat;
+    mask-image: url('tear.webp'), url('tear.webp');
+    mask-position: center top, center var(--paper-depth);
+    mask-composite: subtract;
+  }
+}
+.artist-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 86px);
+  width: min(100%, 1770px);
+  min-height: max(0px, calc(100svh - var(--site-header-height) - var(--portrait-height)));
+  margin: 0 auto;
+  padding: clamp(30px, 5vh, 82px) clamp(18px, 5.5vw, 98px) clamp(20px, 3.4svh, 52px);
+}
+.artist-intro h1 {
+  margin: 0 0 12px -0.04em;
+  font-size: clamp(3rem, 6.3vw, 8.6rem);
+  font-weight: 780;
+  letter-spacing: -0.088em;
+  line-height: 0.91;
+}
+.artist-practice {
+  margin: 17px 0 0;
+  font-size: clamp(1rem, 1.7vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.038em;
+  line-height: 1.21;
+}
+.contact {
+  align-self: end;
+  font-style: normal;
+  text-align: right;
+  padding-bottom: 3px;
+}
+.contact-email {
+  font-size: clamp(1.03rem, 2.7vw, 3.45rem);
+  line-height: 1.1;
+  font-weight: 750;
+  letter-spacing: -0.069em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.contact-links { display: flex; justify-content: flex-end; gap: 14px 22px; flex-wrap: wrap; margin-top: 12px; font-size: 0.9rem; }
+.contact-links a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+@media (max-width: 680px) {
+  .about-page { --portrait-height: clamp(190px, 43vw, 288px); }
+  .eye-portrait img { object-position: center 51%; }
+  .painted-panel {
+    --tear-inset: -41px;
+    --tear-height: 60px;
+    --tear-size: max(720px, 100%) 100%;
+    --paper-depth: 6px;
+  }
+  .artist-info {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding-top: 32px;
+    padding-bottom: clamp(24px, 5svh, 42px);
+  }
+  .contact-email { font-size: clamp(1.15rem, 5.6vw, 1.8rem); }
+}
