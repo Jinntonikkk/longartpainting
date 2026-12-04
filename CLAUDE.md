@@ -14,7 +14,7 @@
 ## 已确认的决定（不要擅自改回）
 
 - 导航只有 About / Murals / Booking。Makeup 独立页已删除，但 About 里的 "Muralist & makeup artist" 保留。
-- About：已删除 "For commissions & collaborations"。
+- About：已删除 "For commissions & collaborations"。撕纸边缘（2026-12-04 用户选定）：露出加宽的**帆布**带（织纹 + 散开的线头），粉色色块保持纯色、不加纹理；素材 `tear-band.webp`、`canvas-weave.webp` 由 `tools/` 下的脚本生成。
 - Murals：9 件作品，展示画框与桥墩为 3:4（不是把原图裁成 3:4）。保留现有标题、裁剪、1 秒不规则展开动画、减少动态效果支持、滚动/触屏提示、键盘左右切换和弹窗。作品顺序与标题：Portrait in green、Portrait with glasses、Figure with child、Vintage taxi、Portrait with white mustache、Portrait in uniform、Portrait in blue、Portrait of Racco Satoshi、Self-portrait。不要按文件名改标题或人物身份。
 - Booking：直接显示邮箱和电话；"Email Long / Call Long" 标签和 "Tell Long…" 介绍已删除。
 
