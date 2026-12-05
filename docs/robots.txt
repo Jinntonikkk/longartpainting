@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /booking/thanks/
+
+Sitemap: https://longartpainting.com/sitemap.xml

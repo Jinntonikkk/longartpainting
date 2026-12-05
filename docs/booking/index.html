@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Request a mural consultation with Long Nguyen in San Diego.">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Booking · Long Nguyen</title>
+  <title>Book a Mural Consultation · Long Nguyen</title>
+  <meta name="description" content="Request a mural consultation with San Diego muralist Long Nguyen. Share a few times that work for you, what you have in mind, and reference photos.">
+  <link rel="canonical" href="https://longartpainting.com/booking/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Long Nguyen">
+  <meta property="og:title" content="Book a Mural Consultation · Long Nguyen">
+  <meta property="og:description" content="Request a mural consultation with San Diego muralist Long Nguyen.">
+  <meta property="og:url" content="https://longartpainting.com/booking/">
+  <meta property="og:image" content="https://longartpainting.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Close-up painting of two eyes above a torn pink sheet reading Long Nguyen, Muralist, San Diego">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/common.css">
   <link rel="stylesheet" href="../assets/booking.css">
   <script src="../assets/booking.js" defer></script>
@@ -22,7 +34,7 @@
   </header>
   <main class="booking-page" id="main">
     <picture class="booking-art" aria-hidden="true">
-      <img src="../assets/eyes-hd.jpg" srcset="../assets/eyes.webp 800w, ../assets/eyes-hd.jpg 2400w" sizes="100vw" width="2400" height="1269" alt="">
+      <img src="../assets/eyes.webp" width="800" height="423" alt="">
     </picture>
     <section class="booking-intro" aria-labelledby="booking-title">
       <div class="booking-intro-text">
@@ -40,7 +52,21 @@
           619 204 8608
         </a>
       </address>
-      <form id="booking-form" class="booking-form" data-submission-endpoint="" hidden>
+      <form id="booking-form" class="booking-form" action="https://formsubmit.co/Long.painter.art@gmail.com" method="POST" enctype="multipart/form-data" hidden>
+        <input type="hidden" name="_subject" value="Mural consultation request">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://longartpainting.com/booking/thanks/">
+        <input type="hidden" name="_autoresponse" value="Thanks for reaching out! Long has received your mural consultation request and will reply by email to confirm a time.">
+        <input type="hidden" name="Availability" id="availability-field">
+        <input type="hidden" name="Space" id="space-field">
+        <input type="hidden" name="Size" id="size-field">
+        <input type="hidden" name="Timeline" id="timeline-field">
+        <input type="hidden" name="Meeting" id="meeting-field">
+        <div class="booking-honeypot" aria-hidden="true">
+          <label for="booking-honey">Leave this field empty</label>
+          <input id="booking-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        </div>
+
         <div class="booking-field">
           <label for="booking-name">Name</label>
           <input id="booking-name" name="name" autocomplete="name" maxlength="100" required>
@@ -49,26 +75,76 @@
           <label for="booking-email">Email</label>
           <input id="booking-email" name="email" type="email" autocomplete="email" maxlength="160" required>
         </div>
-        <fieldset>
-          <legend>Preferred appointment <span>(Pacific time)</span></legend>
-          <div class="booking-time">
-            <div class="booking-field">
-              <label for="booking-date">Date</label>
-              <input id="booking-date" name="date" type="date" required>
+
+        <fieldset class="booking-slots">
+          <legend>When are you available? <span>(Pacific time)</span></legend>
+          <p class="booking-hint" id="slots-hint">Add a few options. Long will pick one that works.</p>
+          <ol class="slot-list" id="slot-list" aria-describedby="slots-hint"></ol>
+          <button class="booking-secondary" type="button" id="add-slot">+ Add another time</button>
+        </fieldset>
+
+        <fieldset class="booking-needs">
+          <legend>About the project <span>(tap any that apply)</span></legend>
+
+          <div class="chip-question" role="group" aria-labelledby="space-label">
+            <p class="chip-label" id="space-label">Where is the wall?</p>
+            <div class="chip-group" data-target="space-field" data-multiple>
+              <label class="chip"><input type="checkbox" value="Home – inside"><span>Home – inside</span></label>
+              <label class="chip"><input type="checkbox" value="Home – outside"><span>Home – outside</span></label>
+              <label class="chip"><input type="checkbox" value="Business / storefront"><span>Business / storefront</span></label>
+              <label class="chip"><input type="checkbox" value="Restaurant or café"><span>Restaurant or café</span></label>
+              <label class="chip"><input type="checkbox" value="School / community space"><span>School / community space</span></label>
+              <label class="chip"><input type="checkbox" value="Something else"><span>Something else</span></label>
             </div>
-            <div class="booking-field">
-              <label for="booking-time">Time</label>
-              <input id="booking-time" name="time" type="time" required>
+          </div>
+
+          <div class="chip-question" role="radiogroup" aria-labelledby="size-label">
+            <p class="chip-label" id="size-label">Rough size</p>
+            <div class="chip-group" data-target="size-field">
+              <label class="chip"><input type="radio" name="size-choice" value="Small (under 50 sq ft)"><span>Small <small>under 50 sq ft</small></span></label>
+              <label class="chip"><input type="radio" name="size-choice" value="Medium (50–200 sq ft)"><span>Medium <small>50–200 sq ft</small></span></label>
+              <label class="chip"><input type="radio" name="size-choice" value="Large (over 200 sq ft)"><span>Large <small>over 200 sq ft</small></span></label>
+              <label class="chip"><input type="radio" name="size-choice" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </div>
+
+          <div class="chip-question" role="radiogroup" aria-labelledby="timeline-label">
+            <p class="chip-label" id="timeline-label">When should it be finished?</p>
+            <div class="chip-group" data-target="timeline-field">
+              <label class="chip"><input type="radio" name="timeline-choice" value="As soon as possible"><span>As soon as possible</span></label>
+              <label class="chip"><input type="radio" name="timeline-choice" value="In 1–3 months"><span>In 1–3 months</span></label>
+              <label class="chip"><input type="radio" name="timeline-choice" value="Later this year"><span>Later this year</span></label>
+              <label class="chip"><input type="radio" name="timeline-choice" value="Flexible"><span>Flexible</span></label>
+            </div>
+          </div>
+
+          <div class="chip-question" role="group" aria-labelledby="meeting-label">
+            <p class="chip-label" id="meeting-label">How would you like to meet?</p>
+            <div class="chip-group" data-target="meeting-field" data-multiple>
+              <label class="chip"><input type="checkbox" value="Visit the wall in person"><span>Visit the wall in person</span></label>
+              <label class="chip"><input type="checkbox" value="Video call"><span>Video call</span></label>
+              <label class="chip"><input type="checkbox" value="Phone call"><span>Phone call</span></label>
             </div>
           </div>
         </fieldset>
-        <div class="booking-field">
-          <label for="booking-project">Project details <span>(optional)</span></label>
-          <textarea id="booking-project" name="project" rows="3" maxlength="500"></textarea>
+
+        <div class="booking-field booking-photos">
+          <span class="booking-photos-label" id="photos-label">Reference photos <span>(optional)</span></span>
+          <p class="booking-hint" id="photos-hint">Up to 5 images: the wall, ideas you like, anything that helps.</p>
+          <ul class="photo-list" id="photo-list" aria-live="polite"></ul>
+          <label class="booking-secondary photo-add" for="photo-input">+ Add photos</label>
+          <input class="photo-input" id="photo-input" type="file" accept="image/*" multiple aria-labelledby="photos-label" aria-describedby="photos-hint">
+          <div id="photo-attachments" hidden></div>
         </div>
-        <button type="submit">Open email draft</button>
-        <p class="booking-note" id="booking-note">Review the request in your email app and send it to Long.</p>
-        <p class="booking-status" id="booking-status" role="status" hidden>If the draft didn’t open, use Long’s email address above and include your preferred date and time.</p>
+
+        <div class="booking-field">
+          <label for="booking-project">Anything else? <span>(optional)</span></label>
+          <textarea id="booking-project" name="Details" rows="3" maxlength="1000" placeholder="The idea, the space, colors you love…"></textarea>
+        </div>
+
+        <button class="booking-submit" type="submit">Send request</button>
+        <p class="booking-note">Long will reply by email to confirm a time.</p>
+        <p class="booking-status" id="booking-status" role="status" hidden></p>
       </form>
     </section>
   </main>

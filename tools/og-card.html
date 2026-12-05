@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Source for docs/assets/og-image.jpg (1200x630 link-preview card).
+     Render: serve the repo root, open /tools/og-card.html at 1200x630, screenshot. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../docs/assets/common.css">
+  <link rel="stylesheet" href="../docs/assets/about.css">
+  <style>
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    .about-page { --portrait-height: 372px; }
+    .eye-portrait img { object-position: center 54%; }
+    .artist-info { min-height: 0; padding: 46px 64px 0; grid-template-columns: 1fr auto; align-items: end; }
+    .artist-intro h1 { font-size: 112px; margin-bottom: 0; }
+    .artist-practice { font-size: 27px; margin-top: 16px; }
+    .og-url { align-self: end; margin: 0 0 6px; font-size: 22px; font-weight: 650; letter-spacing: -0.03em; }
+  </style>
+</head>
+<body class="about-page">
+  <main>
+    <figure class="eye-portrait"><img src="../docs/assets/eyes-hd.jpg" alt=""></figure>
+    <section class="painted-panel">
+      <div class="artist-info">
+        <div class="artist-intro">
+          <h1>Long Nguyen</h1>
+          <p class="artist-practice">Muralist · San Diego, California</p>
+        </div>
+        <p class="og-url">longartpainting.com</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

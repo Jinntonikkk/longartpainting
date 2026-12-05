@@ -27,6 +27,8 @@
   background: var(--about-colour);
   /* Soft lift so the torn sheet reads as lying on top of the painting. */
   filter: drop-shadow(0 -2px 4px rgba(58, 28, 30, .3));
+  /* Keep the shadow on the torn edge only, not along the panel's bottom. */
+  clip-path: inset(-200px 0 0 0);
 }
 .painted-panel::before,
 .painted-panel::after {
@@ -111,4 +113,7 @@
     padding-bottom: clamp(24px, 5svh, 42px);
   }
   .contact-email { font-size: clamp(1.15rem, 5.6vw, 1.8rem); }
+  /* Larger two-line name fills the panel until a bio is added. */
+  .artist-intro h1 { font-size: clamp(3.6rem, 19vw, 5.6rem); line-height: 0.86; }
+  .artist-practice { margin-top: 20px; font-size: 1.15rem; }
 }
